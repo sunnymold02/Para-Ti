@@ -1,0 +1,1282 @@
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Montserrat',sans-serif;
+    color:white;
+
+    background:
+        radial-gradient(
+            circle at top,
+            #ffb8d8 0%,
+            #ff6fa9 25%,
+            #8e285f 55%,
+            #26091f 100%
+        );
+
+    overflow-x:hidden;
+}
+
+
+/* =========================================
+   INTRO
+========================================= */
+
+#intro{
+
+    position:fixed;
+
+    inset:0;
+
+    z-index:9999;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:30px;
+
+    background:
+        radial-gradient(
+            circle,
+            #ff8fbd,
+            #7d245b,
+            #21081b
+        );
+
+    transition:
+        opacity 1s ease,
+        visibility 1s ease;
+}
+
+#intro.hidden{
+
+    opacity:0;
+
+    visibility:hidden;
+
+    pointer-events:none;
+}
+
+#intro h1{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:clamp(50px,9vw,100px);
+
+    margin:25px 0;
+}
+
+#intro p{
+
+    max-width:650px;
+
+    line-height:1.8;
+
+    opacity:.85;
+}
+
+.intro-hearts{
+
+    font-size:40px;
+
+    letter-spacing:10px;
+
+    animation:
+        introPulse 2s infinite;
+}
+
+@keyframes introPulse{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.15);
+    }
+}
+
+
+/* =========================================
+   BOTONES
+========================================= */
+
+.main-button{
+
+    display:inline-block;
+
+    margin-top:30px;
+
+    padding:16px 32px;
+
+    border-radius:50px;
+
+    border:1px solid rgba(255,255,255,.4);
+
+    background:rgba(255,255,255,.15);
+
+    color:white;
+
+    font-family:'Montserrat',sans-serif;
+
+    font-size:15px;
+
+    text-decoration:none;
+
+    cursor:pointer;
+
+    backdrop-filter:blur(15px);
+
+    transition:
+        transform .3s ease,
+        background .3s ease,
+        box-shadow .3s ease;
+}
+
+.main-button:hover{
+
+    transform:
+        translateY(-5px)
+        scale(1.04);
+
+    background:rgba(255,255,255,.25);
+
+    box-shadow:
+        0 15px 40px rgba(0,0,0,.25);
+}
+
+
+/* =========================================
+   CORAZONES
+========================================= */
+
+#hearts-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    overflow:hidden;
+
+    z-index:1;
+}
+
+.floating-heart{
+
+    position:absolute;
+
+    bottom:-80px;
+
+    animation:
+        heartFloat linear forwards;
+
+    opacity:0;
+
+    user-select:none;
+}
+
+@keyframes heartFloat{
+
+    0%{
+
+        transform:
+            translateY(0)
+            rotate(0)
+            scale(.5);
+
+        opacity:0;
+    }
+
+    10%{
+        opacity:.9;
+    }
+
+    50%{
+
+        transform:
+            translateY(-55vh)
+            rotate(180deg)
+            scale(1);
+    }
+
+    100%{
+
+        transform:
+            translateY(-120vh)
+            rotate(360deg)
+            scale(.6);
+
+        opacity:0;
+    }
+}
+
+
+/* =========================================
+   ESTRELLAS
+========================================= */
+
+#stars-container{
+
+    position:fixed;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:0;
+}
+
+.star{
+
+    position:absolute;
+
+    color:white;
+
+    animation:
+        twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle{
+
+    from{
+        opacity:.15;
+        transform:scale(.6);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1.3);
+    }
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+#navbar{
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    gap:25px;
+
+    padding:17px;
+
+    background:rgba(30,0,20,.4);
+
+    backdrop-filter:blur(15px);
+
+    border-bottom:
+        1px solid
+        rgba(255,255,255,.15);
+
+    z-index:1000;
+}
+
+#navbar a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:13px;
+
+    transition:.3s;
+}
+
+#navbar a:hover{
+
+    color:#ffd2e5;
+
+    transform:
+        translateY(-3px);
+}
+
+
+/* =========================================
+   HERO
+========================================= */
+
+.hero{
+
+    min-height:100vh;
+
+    position:relative;
+
+    z-index:2;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:
+        120px 20px
+        80px;
+}
+
+.hero-content{
+
+    max-width:900px;
+}
+
+.small-title{
+
+    font-size:13px;
+
+    letter-spacing:6px;
+
+    opacity:.8;
+}
+
+.giant-heart{
+
+    display:block;
+
+    font-size:100px;
+
+    margin:30px;
+
+    animation:
+        heartbeat 1.4s infinite;
+
+    filter:
+        drop-shadow(
+            0 0 30px
+            rgba(255,150,200,.8)
+        );
+}
+
+@keyframes heartbeat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    15%{
+        transform:scale(1.25);
+    }
+
+    30%{
+        transform:scale(1);
+    }
+
+    45%{
+        transform:scale(1.2);
+    }
+}
+
+.hero h1{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:
+        clamp(70px,12vw,150px);
+
+    line-height:.9;
+
+    margin:20px 0;
+}
+
+.hero h1 span{
+
+    color:#ffd4e7;
+}
+
+.hero p{
+
+    max-width:700px;
+
+    margin:
+        10px auto;
+
+    font-size:18px;
+
+    line-height:1.8;
+
+    opacity:.9;
+}
+
+
+/* =========================================
+   SECCIONES
+========================================= */
+
+.section{
+
+    position:relative;
+
+    z-index:2;
+
+    padding:
+        110px 20px;
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:60px;
+}
+
+.section-title > span{
+
+    font-size:50px;
+}
+
+.section-title h2{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:
+        clamp(48px,7vw,75px);
+
+    margin:10px 0;
+}
+
+.section-title p{
+
+    opacity:.75;
+
+    line-height:1.7;
+}
+
+
+/* =========================================
+   CARTA
+========================================= */
+
+.letter{
+
+    position:relative;
+
+    max-width:850px;
+
+    margin:auto;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 30px 80px
+        rgba(0,0,0,.25);
+}
+
+.letter p{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:28px;
+
+    line-height:1.7;
+
+    margin-bottom:20px;
+}
+
+.letter-decoration{
+
+    text-align:center;
+
+    font-size:50px;
+
+    margin-bottom:30px;
+}
+
+.signature{
+
+    text-align:right;
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:40px;
+
+    margin-top:40px;
+}
+
+
+/* =========================================
+   TARJETAS
+========================================= */
+
+.cards{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px,1fr)
+        );
+
+    gap:25px;
+}
+
+.card{
+
+    padding:35px 25px;
+
+    text-align:center;
+
+    border-radius:25px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter:blur(15px);
+
+    transition:.4s;
+}
+
+.card:hover{
+
+    transform:
+        translateY(-12px);
+
+    background:
+        rgba(255,255,255,.17);
+
+    box-shadow:
+        0 25px 60px
+        rgba(0,0,0,.25);
+}
+
+.card-icon{
+
+    font-size:60px;
+
+    margin-bottom:20px;
+}
+
+.card h3{
+
+    font-size:21px;
+
+    margin-bottom:15px;
+}
+
+.card p{
+
+    line-height:1.7;
+
+    opacity:.8;
+}
+
+
+/* =========================================
+   MÚSICA
+========================================= */
+
+.music-section{
+
+    text-align:center;
+}
+
+.music-player{
+
+    max-width:650px;
+
+    margin:auto;
+
+    padding:40px;
+
+    border-radius:30px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter:blur(20px);
+}
+
+.music-heart{
+
+    font-size:45px;
+
+    margin-bottom:20px;
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+.music-player h3{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:40px;
+}
+
+.music-player p{
+
+    margin:
+        10px 0
+        25px;
+
+    opacity:.75;
+}
+
+audio{
+
+    width:100%;
+}
+
+
+/* =========================================
+   GALERÍA
+========================================= */
+
+.gallery{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(230px,1fr)
+        );
+
+    gap:25px;
+}
+
+.photo-card{
+
+    height:330px;
+
+    position:relative;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    background:#301022;
+
+    border:
+        1px solid
+        rgba(255,255,255,.25);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,.2);
+}
+
+.photo-card img{
+
+    width:100%;
+
+    height:100%;
+
+    object-fit:cover;
+
+    transition:
+        transform .6s ease;
+}
+
+.photo-card:hover img{
+
+    transform:
+        scale(1.1);
+}
+
+.photo-caption{
+
+    position:absolute;
+
+    left:0;
+
+    bottom:0;
+
+    width:100%;
+
+    padding:20px;
+
+    background:
+        linear-gradient(
+            transparent,
+            rgba(0,0,0,.8)
+        );
+
+    font-size:14px;
+}
+
+
+/* =========================================
+   TIMELINE
+========================================= */
+
+.timeline{
+
+    max-width:850px;
+
+    margin:auto;
+
+    position:relative;
+}
+
+.timeline::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    bottom:0;
+
+    left:50%;
+
+    width:3px;
+
+    transform:
+        translateX(-50%);
+
+    background:
+        rgba(255,255,255,.3);
+}
+
+.timeline-item{
+
+    width:50%;
+
+    padding:20px 40px;
+
+    position:relative;
+}
+
+.timeline-item:nth-child(odd){
+
+    text-align:right;
+
+    left:0;
+}
+
+.timeline-item:nth-child(even){
+
+    left:50%;
+}
+
+.timeline-dot{
+
+    position:absolute;
+
+    top:25px;
+
+    width:40px;
+
+    height:40px;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#8e285f;
+
+    border:
+        2px solid
+        rgba(255,255,255,.6);
+
+    z-index:2;
+}
+
+.timeline-item:nth-child(odd)
+.timeline-dot{
+
+    right:-20px;
+}
+
+.timeline-item:nth-child(even)
+.timeline-dot{
+
+    left:-20px;
+}
+
+.timeline-content{
+
+    padding:25px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter:blur(10px);
+}
+
+.timeline-content span{
+
+    font-size:11px;
+
+    letter-spacing:3px;
+
+    opacity:.6;
+}
+
+.timeline-content h3{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:35px;
+
+    margin:8px 0;
+}
+
+.timeline-content p{
+
+    line-height:1.7;
+
+    opacity:.8;
+}
+
+
+/* =========================================
+   CONTADOR
+========================================= */
+
+.counter{
+
+    max-width:850px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(4,1fr);
+
+    gap:20px;
+}
+
+.time-box{
+
+    text-align:center;
+
+    padding:35px 10px;
+
+    border-radius:25px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    backdrop-filter:blur(15px);
+}
+
+.time-box strong{
+
+    display:block;
+
+    font-size:45px;
+}
+
+.time-box span{
+
+    font-size:11px;
+
+    letter-spacing:2px;
+
+    opacity:.6;
+}
+
+
+/* =========================================
+   PROMESAS
+========================================= */
+
+.promises{
+
+    max-width:850px;
+
+    margin:auto;
+
+    display:grid;
+
+    gap:15px;
+}
+
+.promise{
+
+    padding:22px;
+
+    border-radius:20px;
+
+    background:
+        rgba(255,255,255,.1);
+
+    border:
+        1px solid
+        rgba(255,255,255,.2);
+
+    transition:.3s;
+}
+
+.promise:hover{
+
+    transform:
+        translateX(10px);
+
+    background:
+        rgba(255,255,255,.16);
+}
+
+
+/* =========================================
+   FINAL
+========================================= */
+
+.final-love{
+
+    text-align:center;
+}
+
+.giant-text{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:
+        clamp(80px,15vw,180px);
+
+    text-shadow:
+        0 10px 50px
+        rgba(0,0,0,.3);
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+.final-text{
+
+    max-width:700px;
+
+    margin:30px auto;
+
+    font-size:20px;
+
+    line-height:2;
+}
+
+.heart-line{
+
+    margin-top:40px;
+
+    font-size:35px;
+
+    letter-spacing:10px;
+}
+
+
+/* =========================================
+   SORPRESA
+========================================= */
+
+.surprise-section{
+
+    text-align:center;
+}
+
+.secret-message{
+
+    display:none;
+
+    max-width:700px;
+
+    margin:40px auto 0;
+
+    padding:50px;
+
+    border-radius:30px;
+
+    background:
+        rgba(255,255,255,.12);
+
+    border:
+        1px solid
+        rgba(255,255,255,.3);
+
+    backdrop-filter:blur(20px);
+
+    animation:
+        secretAppear .8s ease;
+}
+
+.secret-message.show{
+
+    display:block;
+}
+
+@keyframes secretAppear{
+
+    from{
+
+        opacity:0;
+
+        transform:
+            translateY(30px)
+            scale(.9);
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+            translateY(0)
+            scale(1);
+    }
+}
+
+.secret-heart{
+
+    font-size:80px;
+
+    animation:
+        heartbeat 1.2s infinite;
+}
+
+.secret-message h2{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:55px;
+
+    margin:20px 0;
+}
+
+.secret-message p{
+
+    font-size:18px;
+
+    line-height:1.8;
+}
+
+.secret-hearts{
+
+    font-size:30px;
+
+    margin-top:30px;
+
+    letter-spacing:8px;
+}
+
+
+/* =========================================
+   FOOTER
+========================================= */
+
+footer{
+
+    position:relative;
+
+    z-index:2;
+
+    text-align:center;
+
+    padding:80px 20px;
+
+    background:
+        rgba(20,0,15,.4);
+}
+
+.footer-heart{
+
+    font-size:70px;
+
+    animation:
+        heartbeat 1.5s infinite;
+}
+
+footer h2{
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:55px;
+
+    margin:20px 0;
+}
+
+footer p{
+
+    max-width:600px;
+
+    margin:auto;
+
+    line-height:1.7;
+
+    opacity:.75;
+}
+
+.footer-hearts{
+
+    margin-top:35px;
+
+    font-size:30px;
+
+    letter-spacing:8px;
+}
+
+.forever{
+
+    margin-top:30px !important;
+
+    font-family:'Dancing Script',cursive;
+
+    font-size:30px;
+
+    opacity:1 !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:700px){
+
+    #navbar{
+
+        gap:8px;
+
+        padding:
+            13px 5px;
+
+        overflow-x:auto;
+
+        justify-content:flex-start;
+    }
+
+    #navbar a{
+
+        font-size:9px;
+
+        white-space:nowrap;
+    }
+
+    .letter{
+
+        padding:35px 22px;
+    }
+
+    .letter p{
+
+        font-size:24px;
+    }
+
+    .counter{
+
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+    .timeline::before{
+
+        left:15px;
+    }
+
+    .timeline-item,
+    .timeline-item:nth-child(even){
+
+        width:100%;
+
+        left:0;
+
+        text-align:left;
+
+        padding-left:50px;
+    }
+
+    .timeline-item:nth-child(odd)
+    .timeline-dot,
+    .timeline-item:nth-child(even)
+    .timeline-dot{
+
+        left:-5px;
+
+        right:auto;
+    }
+
+    .giant-heart{
+
+        font-size:75px;
+    }
+
+    .heart-line{
+
+        font-size:23px;
+
+        letter-spacing:4px;
+    }
+
+    .secret-message{
+
+        padding:30px 20px;
+    }
+
+}
